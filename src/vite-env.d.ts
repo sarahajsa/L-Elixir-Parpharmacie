@@ -1,0 +1,7 @@
+/// <reference types="vite/client" />
+
+interface ImportMetaEnv {
+  readonly VITE_API_BASE_URL?: string;
+  /** client | stock | full (défaut) — voir package.json scripts */
+  readonly VITE_APP_SHELL?: string;
+}

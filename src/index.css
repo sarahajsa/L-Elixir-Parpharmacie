@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 33% 98%;
+    --foreground: 340 10% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 340 10% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 340 10% 20%;
+
+    --primary: 340 60% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 30 30% 93%;
+    --secondary-foreground: 340 10% 25%;
+
+    --muted: 330 20% 95%;
+    --muted-foreground: 340 5% 50%;
+
+    --accent: 280 30% 85%;
+    --accent-foreground: 280 40% 30%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 330 15% 90%;
+    --input: 330 15% 90%;
+    --ring: 340 60% 65%;
+
+    --radius: 0.75rem;
+
+    --rose-light: 340 80% 95%;
+    --rose-medium: 340 60% 75%;
+    --blush: 350 50% 90%;
+    --cream: 35 40% 96%;
+    --lavender: 270 40% 90%;
+    --lavender-dark: 270 30% 70%;
+    --gold: 40 70% 55%;
+
+    --sidebar-background: 330 20% 97%;
+    --sidebar-foreground: 340 10% 20%;
+    --sidebar-primary: 340 60% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 330 20% 93%;
+    --sidebar-accent-foreground: 340 10% 25%;
+    --sidebar-border: 330 15% 90%;
+    --sidebar-ring: 340 60% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  .hover-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+  .hover-lift:hover {
+    @apply -translate-y-1;
+    box-shadow: 0 12px 30px -8px hsl(340 60% 65% / 0.15);
+  }
+
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-md border border-border/50 rounded-2xl;
+  }
+
+  .gradient-pink {
+    background: linear-gradient(135deg, hsl(var(--rose-light)), hsl(var(--lavender)));
+  }
+
+  .gradient-hero {
+    background: linear-gradient(160deg, hsl(var(--cream)) 0%, hsl(var(--rose-light)) 50%, hsl(var(--lavender)) 100%);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--lavender-dark)));
+  }
+}
